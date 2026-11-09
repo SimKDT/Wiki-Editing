@@ -1,12 +1,18 @@
-{{LangSwitch}}
+<languages />
 {{Navbar modding}}
-{{Page version|42.20.4}}
-'''Mapping''' in Project Zomboid consist of creating new maps which are either standalone to the vanilla [[Knox Country]] or directly inserted inside it. This is done by creating a new map cell, which is a 300x300 tile area in [[Build 41]] and 256x256 in [[Build 42]] (see [[#Cells]] for more information). Replacing an existing cell is done by overriding the existing one, which means that the entire cell must be replaced, including its terrain data and any structures within it. This means it is not possible to simply place a single building in an existing cell without remaking all the surrounding buildings as well.
+{{Page version|42.22.0}}
+<translate>
+<!--T:1-->
+'''Mapping''' in Project Zomboid consist of creating new maps which are either standalone to the vanilla {{ll|Knox Country}} or directly inserted inside it. This is done by creating a new map cell, which is a 300x300 tile area in {{ll|Build 41}} and 256x256 in {{ll|Build 42}} (see {{ll|#Cells}} for more information). Replacing an existing cell is done by overriding the existing one, which means that the entire cell must be replaced, including its terrain data and any structures within it. This means it is not possible to simply place a single building in an existing cell without remaking all the surrounding cell as well, but there exists solutions using Lua which have yet to be documented.
 
-You can access a full view render of the [[Knox Country]] map via the [[Project Zomboid Map Project]].
+<!--T:2-->
+You can access a full view render of the {{ll|Knox Country}} map via the {{ll|Project Zomboid Map Project}}.
 
-== Video guides ==
-Below are the two most recommended video guide series for mapping that exist, but more are documented in [[#See also]].
+== Video guides == <!--T:3-->
+
+<!--T:4-->
+Below are the two most recommended video guide series for mapping that exist, but more are documented in {{ll|#See also}}.
+</translate>
 
 {{Video
 |id=OJlnzwNAym0&list=PL9c7w_YTJlV_R0mgP-Rwb1i56SudS30XV
@@ -22,24 +28,45 @@ Below are the two most recommended video guide series for mapping that exist, bu
 |float=left
 }}
 {{Clear}}
-== Mapping tools ==
-No releases of the [[Mapping tools (official)|official mapping tools]] have been made for [[Build 42]] but these tools are a public project on GitHub which can be compiled by anyone and are fully usable to make maps. The best is to use one of the available community made tools which are based more or less on the official Build 42 mapping tools:
-* [[Mapping tools (Alree)]] - Created by Alree, they are a fork of the [[Build 41]] official mapping tools and implement changes from the official Build 42 tools.
-* [[Mapping tools (Community Edition)]] - Created by Crater, it is a direct fork of the Build 42 official tools and merges some elements from Alree's tools while also adding improvements on top of that.
+<translate>
+== Mapping tools == <!--T:5-->
+
+<!--T:6-->
+No releases of the {{ll|Mapping tools (official)|official mapping tools}} have been made for {{ll|Build 42}} but these tools are a public project on GitHub which can be compiled by anyone and are fully usable to make maps. The best is to use one of the available community made tools which are based more or less on the official Build 42 mapping tools:
+* {{ll|Mapping tools (Alree)}} - Created by Alree, they are a fork of the {{ll|Build 41}} official mapping tools and implement changes from the official Build 42 tools.
+* {{ll|Mapping tools (Community Edition)}} - Created by Crater, it is a direct fork of the Build 42 official tools and merges some elements from Alree's tools while also adding improvements on top of that.
+</translate>
 
 {{Note|While the official mapping tools for Build 42 are not yet released, the community tools still provide a reliable way to create maps for Build 42, without any serious problems that should arise from moving to the official tools in the future.}}
 
-[[The Indie Stone]] stated in the [[NEXT STEPS 2]] blog post that the mapping tools should be released after the stable release planned for [[Build 42.20.0]] has received hotfixes and such:
-{{Quote|author=[[The Indie Stone]] in the [[NEXT STEPS 2]] blog post|text=After we hit Stable, once hot fixing and such is over, we will be releasing both our latest mapping tools (WorldZed, TileZed, etc.) and our in-house animation editor and integration tool, AnimZed. We believe that having greater control over animations will be of huge benefit to modders looking to unleash their creativity.}}
+<translate>
+<!--T:7-->
+{{ll|The Indie Stone}} stated in the {{ll|NEXT STEPS 2}} blog post that the mapping tools should be released after the stable release planned for {{ll|Build 42.20.0}} has received hotfixes and such:
+</translate>
+{{Quote|author={{ll|The Indie Stone}} in the {{ll|NEXT STEPS 2}} blog post|text=After we hit Stable, once hot fixing and such is over, we will be releasing both our latest mapping tools (WorldZed, TileZed, etc.) and our in-house animation editor and integration tool, AnimZed. We believe that having greater control over animations will be of huge benefit to modders looking to unleash their creativity.}}
 
-An unofficial compilation of the official mapping tools is often distributed by the creator of the [[Mapping tools (Alree)]] on Google Drive links. The latest in date can be found [https://drive.google.com/file/d/1fCPFylQbRagLkFqFS1nrk1bGFjlMV0VA/view?usp=drive_link here]. They do not support that version and simply raw compile it, without providing any changes or bug fixes to it.
+<translate>
+<!--T:8-->
+An unofficial compilation of the official mapping tools is often distributed by the creator of the {{ll|Mapping tools (Alree)}} on Google Drive links. The latest in date can be found
+</translate> <translate><!--T:9--> [https://drive.google.com/file/d/1fCPFylQbRagLkFqFS1nrk1bGFjlMV0VA/view?usp=drive_link here]</translate><translate>
+<!--T:10-->
+. They do not support that version and simply raw compile it, without providing any changes or bug fixes to it.
 
+<!--T:11-->
 [[File:Mapping tools - diagram.png|center|800px|class=logo-dark]]
 
-== Folder structure ==
+== Folder structure == <!--T:12-->
+</translate>
+
 {{Main|Mod structure}}
+<translate>
+
+<!--T:13-->
 [[File:Mod structure - maps.webp|thumb]]
+
+<!--T:14-->
 The <code>maps</code> folder in <code>media</code> is used to store map files. It's subfolder will correspond to a map and its associated files which are obtained by exporting a map from the mapping tools.
+</translate>
 {{CodeSnip
 | code =
 📁 media
@@ -59,9 +86,14 @@ The <code>maps</code> folder in <code>media</code> is used to store map files. I
             ...
 }}
 
-<code>MyMap</code> will need to be a unique name associated with your map but the map informations are mostly defined the [[map.info]] file. Other files are used to define spawnpoints as well as the biomes, chunks, streetnames etc.
+<translate>
+<!--T:15-->
+<code>MyMap</code> will need to be a unique name associated with your map but the map informations are mostly defined the {{ll|map.info}} file. Other files are used to define spawnpoints as well as the biomes, chunks, streetnames etc.
+</translate>
 
 {{Stub|section=true|The table below is incomplete and needs more detail.}}
+<translate>
+<!--T:16-->
 {| class="wikitable theme-blue sortable" style="text-align: center;
 |+ style="white-space:nowrap" | Files in the maps folder
 |-
@@ -73,13 +105,13 @@ The <code>maps</code> folder in <code>media</code> is used to store map files. I
 | <code>chunkdata.bin</code>
 | {{Stub|section=true}}
 |-
-| [[map.info]]
+| {{ll|map.info}}
 | Contains the informations about your map, such as its name, description, location...
 |-
 | <code>objects.lua</code>
 | Defines car spawns and navigation meshes.
 |-
-| [[spawnpoints.lua]]
+| {{ll|spawnpoints.lua}}
 | Defines the spawnpoints XYZ coordinates for specific occupations for your map.
 |-
 | <code>thumb.png</code>
@@ -95,52 +127,72 @@ The <code>maps</code> folder in <code>media</code> is used to store map files. I
 | {{Stub|section=true}}
 |}
 
-== Cells ==
-The cells are the main building blocks of a map, as you will fill those with buildings, roads, vegetation and other map elements. Previously in [[Build 41]], cells were 300x300 tiles big, but in [[Build 42]] they are now 256x256 tiles big. However when you create your map, you still work with 300x300 cells, but the mapping tools will export them as 256x256 cells, which means that the exported map will have some empty tiles around the borders of the exported cells.
+== Cells == <!--T:17-->
 
+<!--T:18-->
+The cells are the main building blocks of a map, as you will fill those with buildings, roads, vegetation and other map elements. Previously in {{ll|Build 41}}, cells were 300x300 tiles big, but in {{ll|Build 42}} they are now 256x256 tiles big. However when you create your map, you still work with 300x300 cells, but the mapping tools will export them as 256x256 cells, which means that the exported map will have some empty tiles around the borders of the exported cells.
+
+<!--T:19-->
 The following image shows the difference of the cell sizes with in yellow the 300x300 cells and in magenta the 256x256 cells:
+
+<!--T:20-->
 [[File:Cell grid - placement comparison.png|center|500px]]
 
+<!--T:21-->
 If we create a map for the Build 41 cell ID (31, 23) in cyan on the image below, the exported cells from the mapping tools will be (36, 26), (37, 26), (36, 27), (37, 27), (36, 28) and (37, 28) in Build 42 cell IDs, which are shown in green:
+
+<!--T:22-->
 [[File:Cell grid - exported cells.png|center|500px]]
 
+<!--T:23-->
 The resulting exported cells will have active and inactive areas as shown in the image below with the green area corresponding to the 300x300 cell which contains your map elements, and in red the area which is empty in the exported map:
+
+<!--T:24-->
 [[File:Cell grid - active vs inactive areas.png|center|500px]]
 
-The active areas will replace the vanilla map, but the inactive areas will use the vanilla map. When it comes to other mod maps however, those that share the same adjacent 256x256 cells will clash together and one will not be loaded in. This was the conclusion from a test which you can find more information on in the [[Talk:Mapping#Cell clashes tests|talk page]].
+<!--T:25-->
+The active areas will replace the vanilla map, but the inactive areas will use the vanilla map. When it comes to other mod maps however, those that share the same adjacent 256x256 cells will clash together and one will not be loaded in. This was the conclusion from a test which you can find more information on in the {{ll|Talk:Mapping#Cell clashes tests|talk page}}.
+
+<!--T:26-->
 [[File:pz-b42-cell-grids-explained.png|center|500px]]
 
-== Building pools ==
-[[The Indie Stone]] and the community have created several building pools, which are collections of buildings that can be used in custom maps. These pools can be used as a reference or directly in your own maps, as long as you credit the original authors when asked for credit. Below is the list of available building pools:
-* [[Building Pool (official)]]
-* [[Building Pool (Blackbeard)]]
-* [[Building Pool (okkydoo)]]
-* [[Building Pool (Dylan)]]
-* [[Community Architect]]
-* [[B42 Vanilla Map Building Exports]]
+== Building pools == <!--T:27-->
 
-== Tile packs ==
-Below is a list containing references to tilepacks which are available for the mappers to use directly in their map mods. Those usually come in the form of [[Steam Workshop]] items that you can directly use as an addon to your map mod.
+<!--T:28-->
+{{ll|The Indie Stone}} and the community have created several building pools, which are collections of buildings that can be used in custom maps. These pools can be used as a reference or directly in your own maps, as long as you credit the original authors when asked for credit. Below is the list of available building pools:
+* {{ll|Building Pool (official)}}
+* {{ll|Building Pool (Blackbeard)}}
+* {{ll|Building Pool (okkydoo)}}
+* {{ll|Building Pool (Dylan)}}
+* {{ll|Community Architect}}
+* {{ll|B42 Vanilla Map Building Exports}}
+
+== Tile packs == <!--T:29-->
+
+<!--T:30-->
+Below is a list containing references to tilepacks which are available for the mappers to use directly in their map mods. Those usually come in the form of {{ll|Steam Workshop}} items that you can directly use as an addon to your map mod.
 <div style="column-count: 2;">
-* [[Azakaela's Mountain Tiles]]
-* [[Asian Style Builds]]
-* [[Community Tile Pack]]
-* [[Tile pack (BigZombieMonkeys)]]
-* [[Tile pack (Daddy Dirkie Dirks)]]
-* [[Tile pack (Dylan)]]
-* [[Tile pack (ExtraNoise's Newburbs)]]
-* [[Tile pack (Fear's Funky)]]
-* [[Tile pack (Ivery)]]
-* [[Tile pack (Loolie)]]
-* [[Tile pack (Pertominus)]]
-* [[Tile pack (Simon MDs)]]
-* [[Tile pack (Skizot)]]
-* [[Tile pack (throttlekitty)]]
-* [[Tile pack (TryHonesty)]]
-* [[Tile pack (Melos)]]
+* {{ll|Azakaela's Mountain Tiles}}
+* {{ll|Asian Style Builds}}
+* {{ll|Community Tile Pack}}
+* {{ll|Tile pack (BigZombieMonkeys)}}
+* {{ll|Tile pack (Daddy Dirkie Dirks)}}
+* {{ll|Tile pack (Dylan)}}
+* {{ll|Tile pack (ExtraNoise's Newburbs)}}
+* {{ll|Tile pack (Fear's Funky)}}
+* {{ll|Tile pack (Ivery)}}
+* {{ll|Tile pack (Loolie)}}
+* {{ll|Tile pack (Pertominus)}}
+* {{ll|Tile pack (Simon MDs)}}
+* {{ll|Tile pack (Skizot)}}
+* {{ll|Tile pack (throttlekitty)}}
+* {{ll|Tile pack (TryHonesty)}}
+* {{ll|Tile pack (Melos)}}
 </div>
 
-== Public maps ==
+== Public maps == <!--T:31-->
+
+<!--T:32-->
 Some maps created by the community had their files made public for other mappers to use or study. Below is a list of public maps, their authors as well as how they can be used:
 {| class="wikitable theme-blue sortable" style="text-align: center;
 |+ style="white-space:nowrap" | Public maps
@@ -155,36 +207,42 @@ Some maps created by the community had their files made public for other mappers
 ([https://discord.com/channels/1002947509670400071/1006246658750824451/1384101995563974778 source])
 | {{#dateformat:2023-07-21|ym}} (Last Workshop item update)
 |-
-| [[Knox Country]] unofficial export
-| [[The Indie Stone]], map files exported by Unjammer:
+| {{ll|Knox Country}} unofficial export
+| {{ll|The Indie Stone}}, map files exported by Unjammer:
 {{Infobox/socials|type=discord|alree_unjammer}}
 {{Infobox/socials|type=steam|link=https://steamcommunity.com/profiles/76561198040780708|Alree}}
 {{Infobox/socials|type=github|link=https://github.com/Unjammer|Unjammer}}
-| See the modding project [[Vanilla Map Export]]
+| See the modding project {{ll|Vanilla Map Export}}
 | No direct details on permissions since it is an unofficial export.
 | {{#dateformat:2023-01-31|ym}}
-[[Build 41]].78.16 (last [[Build 41]] update)
+{{ll|Build 41}}.78.16 (last {{ll|Build 41}} update)
 |}
 
-== See also ==
-*[https://theindiestone.com/forums/index.php?/topic/59675-latest-tilezed-worlded-and-tilesets-september-8-2022/ The Indie Stone forum post with the latest mapping tools]
-*[[Room definitions and item spawns]]
-*[[Vehicle zones]]
-*[[Generator#Custom maps|Defining generator spawns]]
-*[[Unofficial Mapping Discord]]
+== See also == <!--T:33-->
 
+<!--T:34-->
+*
+</translate><translate><!--T:35--> [https://theindiestone.com/forums/index.php?/topic/59675-latest-tilezed-worlded-and-tilesets-september-8-2022/ The Indie Stone forum post with the latest mapping tools]</translate>
+<translate>
+<!--T:36-->
+*{{ll|Room definitions and item spawns}}
+*{{ll|Vehicle zones}}
+*{{ll|Generator#Custom maps|Defining generator spawns}}
+*{{ll|Unofficial Mapping Discord}}
+
+<!--T:37-->
 {| class="wikitable theme-blue sortable" style="text-align: center;
 |+ style="white-space:nowrap" | External tutorials
 |-
 ! Tutorial !! Description !! Author !! Last updated
 |-
 | [https://www.youtube.com/watch?v=e0hcX1UWMD8&t=206s Project Zomboid - Depthmap Tutorial B42+]
-| A full guide on adding depthmaps to your custom tiles for [[Build 42]].
+| A full guide on adding depthmaps to your custom tiles for {{ll|Build 42}}.
 | Crater
 | {{#dateformat:2025-01-19|ymd}}
 |-
 | [https://www.youtube.com/watch?v=YwL8bJUkUeA How To Make Sittable Chairs In Build 42 I Project Zomboid Modding]
-| A video tutorial on how to make sittable chairs in [[Build 42]].
+| A video tutorial on how to make sittable chairs in {{ll|Build 42}}.
 | PentyT
 | {{#dateformat:2025-01-05|ymd}}
 |-
@@ -195,17 +253,17 @@ Some maps created by the community had their files made public for other mappers
 |-
 | [https://www.youtube.com/playlist?list=PLc7_sQ-Tb6e3siC4Cwu4JfxuqJZkGO6sy Daddy Dirkie Dirks zomboid mapping tutorials] <span style="color: orange;">(recommended)</span>
 | A playlist of tutorial videos to mapping Project Zomboid, which is often the main tutorial source for new and veteran mappers. Mappers are usually redirected to watching this video serie to learn mapping properly.
-It was made for [[Build 41]] mapping, but is still very relevant to [[Build 42]] mapping (confirmed as of {{#dateformat:2025-10|ym}}).
+It was made for {{ll|Build 41}} mapping, but is still very relevant to {{ll|Build 42}} mapping (confirmed as of {{#dateformat:2025-10|ym}}).
 | Daddy Dirkie dirk
 | {{#dateformat:2022-09|ym}}
 |-
-| [[TIS Modding Guides#Mapping guides|Official TIS Mapping guides]]
-| A set of official guides by [[The Indie Stone]] on how to create maps and mod maps.
+| {{ll|TIS Modding Guides#Mapping guides|Official TIS Mapping guides}}
+| A set of official guides by {{ll|The Indie Stone}} on how to create maps and mod maps.
 | RingoD123 (The Indie Stone)
 | 2021 to 2022
 |-
 | [https://www.youtube.com/watch?v=FNvTHgY__zg How to make a map in Project Zomboid Build 41]
-| A video tutorial on how to make a map in Project Zomboid Build 41. Also noted as valid for [[Build 40]] by the author.
+| A video tutorial on how to make a map in Project Zomboid Build 41. Also noted as valid for {{ll|Build 40}} by the author.
 | BlackBeard
 | {{#dateformat:2019-11-20|ymd}}
 |-
@@ -215,7 +273,7 @@ It was made for [[Build 41]] mapping, but is still very relevant to [[Build 42]]
 | {{#dateformat:2017-02-22|ymd}}
 |-
 | [https://theindiestone.com/forums/index.php?/topic/18084-video-tutorials-mapping-atox-warrior/&tab=comments#comment-221862 Video Tutorials mapping]
-| A series of spanish video tutorials for using [[TileZed]] and [[WorldEd]].
+| A series of spanish video tutorials for using {{ll|TileZed}} and {{ll|WorldEd}}.
 | Atoxwarrior
 | {{#dateformat:2016-06-26|ymd}}
 |-
@@ -225,34 +283,37 @@ It was made for [[Build 41]] mapping, but is still very relevant to [[Build 42]]
 | {{#dateformat:2014-06-04|ymd}}
 |}
 
+<!--T:38-->
 {| class="wikitable theme-blue sortable" style="text-align: center;
 |+ style="white-space:nowrap" | External resources
 |-
 ! Resource !! Description !! Author !! Last updated
 |-
 | [https://lordikol.github.io/PZ_MapCleaner/ Zomboid Map Cleaner]
-| A tool to clean up the map of saves from [[Build 41]] by resetting specific cells.
+| A tool to clean up the map of saves from {{ll|Build 41}} by resetting specific cells.
 | LordIkol
 | {{#dateformat:2022-03-29|ymd}}
 |-
 | [https://drive.google.com/drive/folders/12jQxlDlyC-fACV45oCWshZb60QHoQ6kf Build 41 base and vegetation maps]
-| Base and vegetation image maps for [[Build 41]].
+| Base and vegetation image maps for {{ll|Build 41}}.
 | Unknown
 | {{#dateformat:2022-03-14|ymd}}
 |-
 | [https://theindiestone.com/forums/index.php?/topic/38185-new-room-definitions-4165/ New Room Definitions (41.65+)]
-| List of the new room definitions available in [[Build 41.65]].
+| List of the new room definitions available in {{ll|Build 41.65}}.
 | RingoD123 (The Indie Stone)
 | {{#dateformat:2021-12-30|ym}} ([https://discord.com/channels/136501320340209664/279303619277488128/1399831264164446319 source])
 |-
 | [https://drive.google.com/file/d/12gGjdu89LATwgqZELu4EFfh47XlxwWyz/view Build 40 vegetation map]
 [https://drive.google.com/file/d/1yNOj2HtOG1MNaBMENLXDru6ecacm8Qjv/view Build 40 base map]
-| Base and vegetation image maps for [[Build 40]]. Originally posted on the [https://theindiestone.com/forums/index.php?/topic/25742-project-zomboid-basemap/ Project Zomboid forum].
+| Base and vegetation image maps for {{ll|Build 40}}. Originally posted on the [https://theindiestone.com/forums/index.php?/topic/25742-project-zomboid-basemap/ Project Zomboid forum].
 | Okamikurainya
 | {{#dateformat:2019-08-24|ymd}}
 |}
 
-== Navigation ==
+== Navigation == <!--T:39-->
+</translate>
+
 {{Navbox modding}}
 
 {{ll|Category:Modding}}
