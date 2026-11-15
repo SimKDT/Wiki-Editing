@@ -4,11 +4,11 @@
 {{Page version|41.78.19}}
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 
-==== Medical ====
+<translate>
+==== Wet ==== <!--T:1-->
 
-Set "ItemType" to "Medical".
-<syntaxhighlight lang="Java">
-Medical = true,
-</syntaxhighlight>
+<!--T:2-->
+''DEPRECATED''
+</translate>
 
 {{ll|Category:Item scripts parameters}}

@@ -4,11 +4,14 @@
 {{Page version|41.78.19}}
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 
-==== Map ====
+<translate>
+==== Weight ==== <!--T:1-->
 
-Specifies the map name to be used in the item.
+<!--T:2-->
+Sets the weight of the item.
 <syntaxhighlight lang="Java">
-Map = LouisvilleMap3,
+Weight = 1.25,
 </syntaxhighlight>
+</translate>
 
 {{ll|Category:Item scripts parameters}}

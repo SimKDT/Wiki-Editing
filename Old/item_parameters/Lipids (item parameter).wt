@@ -4,11 +4,14 @@
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 {{About|item parameter|player parameter|Nutrition#Nutrients}}
 
-==== Carbohydrates ====
+<translate>
+==== Lipids ==== <!--T:1-->
 
-Specifies the number of carbohydrates in the item.
+<!--T:2-->
+Specifies the amount of lipids in an item.
 <syntaxhighlight lang="Java">
-Carbohydrates = 28,
+Lipids = 0,
 </syntaxhighlight>
+</translate>
 
 {{ll|Category:Item scripts parameters}}

@@ -1,10 +1,17 @@
+{{Title|{{lcs|slash=false}}}} <!-- changes display title to subpage name -->
 <languages />
 {{Navbar modding}}
 {{Page version|41.78.19}}
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 
-==== AimingMod ====
+<translate>
+==== Medical ==== <!--T:1-->
 
-''DEPRECATED''
+<!--T:2-->
+Set "ItemType" to "Medical".
+<syntaxhighlight lang="Java">
+Medical = true,
+</syntaxhighlight>
+</translate>
 
 {{ll|Category:Item scripts parameters}}

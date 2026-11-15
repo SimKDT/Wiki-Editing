@@ -28,7 +28,7 @@ for page in root.findall('mediawiki:page', ns):
         continue
 
     # clear title of any () text, e.g., "Icon (item parameter)" becomes "Icon"
-    title = title.split('(')[0].strip()
+    # title = title.split('(')[0].strip()
     output_file = (OUTPUT_DIR / f"{title}.wt")
     out[title] = str(output_file)
     

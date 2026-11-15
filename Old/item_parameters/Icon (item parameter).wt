@@ -4,34 +4,59 @@
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 {{Main|item (scripts)}}
 {{About|icons for {{ll|item (scripts)|item scripts}}|icons for {{ll|craftRecipe (scripts)|craftRecipe scripts}}|icon (craftRecipe)}}
-'''{{Code|icon}}''' specifies the Icon for an item, usually used in the inventory and crafting menus. The icon needs to be located inside the {{Code|media/textures/}} folder and must start with {{Code|Item_}} and be of the extension {{ll|File formats#Image formats|<code>.png</code>}}:
+<translate>
+<!--T:1-->
+'''{{Code|icon}}''' specifies the Icon for an item, usually used in the inventory and crafting menus. The icon needs to be located inside the
+</translate> {{Code|media/textures/}} <translate><!--T:2--> folder and must start with</translate> {{Code|Item_}} <translate>
+<!--T:3-->
+and be of the extension {{ll|File formats#Image formats|<code>.png</code>}}:
+</translate>
 {{CodeSnip|code =
 media/
 └── textures/
     └── Item_iconName.png
 }}
 
+<translate>
+<!--T:4-->
 Then reference the icon in the item script with:
+</translate>
 {{CodeSnip|code =
 Icon = iconName,
 }}
 
+<translate>
+<!--T:5-->
 To sum it up, follow these rules to set an icon for an item:
-* The icon file must be a PNG file (ending with {{Code|.png}}).
-* The icon file must be located in the {{Code|media/textures/}} folder.
-* The icon file name must start with {{Code|Item_}}.
-* The icon file name must not include the {{Code|Item_}} prefix when referenced in the item script.
-* The icon file name must not include the {{Code|.png}} extension when referenced in the item script.
+* The icon file must be a PNG file (ending with
+</translate> {{Code|.png}}<translate><!--T:6-->
+).
+* The icon file must be located in the</translate> {{Code|media/textures/}} <translate><!--T:7-->
+folder.
+* The icon file name must start with</translate> {{Code|Item_}}<translate><!--T:8-->
+.
+* The icon file name must not include the</translate> {{Code|Item_}} <translate><!--T:9-->
+prefix when referenced in the item script.
+* The icon file name must not include the</translate> {{Code|.png}} <translate>
+<!--T:10-->
+extension when referenced in the item script.
+</translate>
 
 {{Note|type=warn|A common mistake when an icon is not showing up is to forget the {{Code|Item_}} prefix.}}
 
-== Subfolders ==
+<translate>
+== Subfolders == <!--T:11-->
 
+<!--T:12-->
 Subfolders are not directly supported, but you can use some tricks to have one by doing:
+</translate>
 {{CodeSnip|code =
 Icon = subFolder/iconName,
 }}
+<translate>
+<!--T:13-->
 With the following file structure:
+</translate>
 {{CodeSnip|code =
 media/
 └── textures/
@@ -39,26 +64,43 @@ media/
         └── iconName.png
 }}
 
-== Food icons ==
+<translate>
+== Food icons == <!--T:14-->
 
+<!--T:15-->
 Icons can be specified for rotten, cooked, and burned food by adding these suffix to the icon files:
-;{{Code|Rotten}} or {{Code|Spoiled}}
+;
+</translate>{{Code|Rotten}} <translate><!--T:16--> or</translate> {{Code|Spoiled}}
+<translate>
+<!--T:17-->
 :Food that has rotten, meaning has passed the {{ll|DaysTotallyRotten}} value.
-;{{Code|Cooked}}
+;
+</translate>{{Code|Cooked}}
+<translate>
+<!--T:18-->
 :Food that has been cooked, meaning has passed the {{ll|MinutesToCook}} value.
-;{{Code|Overdone}} or {{Code|Burnt}}
+;
+</translate>{{Code|Overdone}} <translate><!--T:19--> or</translate> {{Code|Burnt}}
+<translate>
+<!--T:20-->
 :Food that has been cooked to the point of burning, meaning has passed the {{ll|MinutesToBurn}} value.
 
+<!--T:21-->
 Food condition icons that do not exist will use the default icon value.
 
-=== Example ===
+=== Example === <!--T:22-->
 
+<!--T:23-->
 Take a food item with the icon file defined as such:
+</translate>
 {{CodeSnip|code =
 Icon = iconName,
 }}
 
+<translate>
+<!--T:24-->
 To add variants based on food condition, you would have the following file structure:
+</translate>
 {{CodeSnip|code =
 media/
 └── textures/

@@ -3,13 +3,16 @@
 {{Page version|41.78.19}}
 {{Delete|This parameter's wiki documentation may be outdated and has been moved to the [[PZ API Documentation]] and this page will be deleted in the future.}}
 
-==== OnCreate ====
+<translate>
+==== OnCreate ==== <!--T:1-->
 
+<!--T:2-->
 Specifies a Lua function that will be called when the item spawns. An object is passed to the function as an argument. It is convenient to use to set the parameters of an object when it appears in the world.
 <syntaxhighlight lang="Java">
 OnCreate = Fishing.OnCreateFish,
 </syntaxhighlight>
 
+<!--T:3-->
 <syntaxhighlight lang="Lua">
 Fishing.OnCreateFish = function(_item)
     if not _item then return; end;
@@ -34,7 +37,8 @@ Fishing.OnCreateFish = function(_item)
     local size = nil;
     local weightKg = nil;
 
-    -- now we set the size (for the name) and weight (for hunger) according to his size (little, medium and big)
+    <!--T:4-->
+-- now we set the size (for the name) and weight (for hunger) according to his size (little, medium and big)
     if sizeName == "Small" then
         size = ZombRand(fish.little.minSize, fish.little.maxSize);
         weightKg = size / fish.little.weightChange;
@@ -46,7 +50,8 @@ Fishing.OnCreateFish = function(_item)
         weightKg = size / fish.big.weightChange;
     end
 
-    local nutritionFactor = 2.2 * weightKg / baseWeightLb;
+    <!--T:5-->
+local nutritionFactor = 2.2 * weightKg / baseWeightLb;
     item:setCalories(item:getCalories() * nutritionFactor);
     item:setLipids(item:getLipids() * nutritionFactor);
     item:setCarbohydrates(item:getCarbohydrates() * nutritionFactor);
@@ -55,7 +60,8 @@ Fishing.OnCreateFish = function(_item)
     if wScale == nil then wScale = 1.0 end
     item:setWorldScale(wScale);
 
-    -- hunger reduction is weight of the fish div by 6, and set it to negative
+    <!--T:6-->
+-- hunger reduction is weight of the fish div by 6, and set it to negative
     item:setBaseHunger(- weightKg / 6);
     item:setHungChange(item:getBaseHunger());
     -- weight is kg * 2.2 (in pound)
@@ -63,5 +69,6 @@ Fishing.OnCreateFish = function(_item)
     item:setCustomWeight(true);
 end
 </syntaxhighlight>
+</translate>
 
 {{ll|Category:Item scripts parameters}}
