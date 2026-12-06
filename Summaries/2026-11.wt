@@ -1,0 +1,94 @@
+Hello everyone, SimKDT here for the November 2026 modding wiki summary.
+
+This is going to be a very personal and long start for this modding summary, but it feels important to me because it matters for the future of this work, if anyone even reads these summaries. Modding is dying, and not just in Project Zomboid, because modding had always been an art where some search for results sure, but what always ended up mattering most was the creativity and passion of the community. You usually start modding because you want to see something more in the game, but a lot of us ended up falling in love with it, with the craft. However this passion is now in danger because of AI modding, which has completely different values from what we hold dear. That you care or not about it, it's a fact: old modders are leaving or are losing motivation to continue working in this field.
+
+The reasons ? Many can be found but there's a few we can list here. I think the most important one is that the majority of Project Zomboid community doesn't care because they simply download mods that add something they are interest in, and they don't care about the craft behind. The few that do ? A minority, and you can be as stuborn as you want about it, it's a fact, just look at the stats. The majority of mods that are on the main front page are AI generated, and if you check at the most popular mods of the last weeks or months you will find a large amount of AI generated mods. A majority of those will have code that is fully AI generated with zero proper human crafted systems, because of how good AI has become at programing but the reality is that there are still a lot of massive flaws. They are often not well designed to work with other mods because AI will find a solution to implement what you want, even if it's to nuke everything around it.
+
+Now if an AI modders read this I already know what they'll say: "another modder complaining, that does not understand the amount of work I put in these". You're not going to be the first to do these claims and the reality is that the majority of AI mods we have investigated in the modding community are absolute garbage, and the flood is so big that the ones that are legitimately well crafted are lost in between all of the slop.
+
+The conclusion of all this ? A lot of us who work to make modding easier for everyone and have been very active elements of the community are thinking of simply quitting, because we can't do anything about it. Add on top of that the toxicity that has developped in the official [[Discord]] server in the modding channels due to barely any discussions about modding being made there, replaced by AI modders posting their "new amazing project [they've worked hard on]" that we've seen for the million-th time this week. I feel like this improved a bit since there's been a massive breakdown where moderators had to take actions but there was at one point where this slop project after slop project. And this isn't exactly better on the [[PZ Modding Community]] server where AI modders come in gun's blazing.
+
+[[The Indie Stone]] can't/won't do anything about it either because they literally can't do anything about it. [[Steam]] is not helping them as they don't have the proper tools to handle this, and even if you start thinking about solutions you quickly realize how much of a pain this is due to the ambiguity around AI generated code and verifying if a mod has AI is just not viable due to the amount of mods being posted every day. How do you tell if a mod is AI generated or not ?
+
+Now for my own situation, this whole situation has taken a hit on my mental health, as I do not recognize the modding scene. I rarely find projects that are fun to talk about, because everyone around me is thinking of leaving, or they already left. I fought very hard against AI modding because the majority of what I see is just slop after slop, of people that don't care and are killing the field, but fighting is tiring when no one gives a shit about it. I just feel like I am an "[https://asterix.fandom.com/wiki/Indomitable_Gaulish_village irréductible Gaulois]", or worse a boomer, and I'm tired of it. I will likely continue my work on some projects related to modding because I enjoy it, but I'm going to lock myself out of the majority of the modding scene for my own safety and not interact with most of it, or just stop fighting at least. I'll just hope what I do will be useful to at least one person who's willing to learn the craft, because AI modding shouldn't be forcing you into it if you love learning with your own hands.
+
+Now that my rant is done, let's get to the things you might be interest in. 
+
+Here are the [[Modding#Latest modding news|latest modding news]], with the release of [[Build 42.23.0 RC2]]:
+{{ModdingNews}}
+
+Early November I have implement my [[github:PZ-Wiki-Modding/ZedScripts-LSP/tree/main/src/ZedScripts/pygments|pygments lexer]] from [[ZedScripts]] for [[Scripts]] into a [[MediaWiki:Common.js|JavaScript version]] so it can be used in the wiki directly. This gives the kind of results presented below, which should make scripts way easier to read on the wiki.
+{{CodeSnip
+| lang = zedscripts
+| code =
+module Base
+{
+    item PanFriedVegetablesForged
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.0,
+        EatType = Plate,
+        Icon = FryingPan_Forged_Stirfry,
+        CookingSound = FryingFood,
+        ConditionMax = 10,
+        ReplaceOnUse = Base.PanForged,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        Calories = 516.0,
+        Carbohydrates = 36.0,
+        Lipids = 41.5,
+        Proteins = 4.8,
+        StaticModel = PanFriedVegetablesForged,
+        WorldStaticModel = PanFriedVegetablesForged,
+        Tags = base:hasmetal,
+        HungerChange = -10.0,
+    }
+
+    craftRecipe CarveWhistle
+    {
+        time = 200,
+        tags = AnySurfaceCraft;Survivalist,
+        category = Carving,
+        xpAward = Carving:60,
+        SkillRequired = Carving:6,
+        needTobeLearn = true,
+        AutoLearnAny = Carving:8,
+        timedAction = SharpenStake,
+        inputs
+        {
+            item 1 tags[DrillWood;DrillMetal;DrillWoodPoor] mode:keep flags[MayDegradeLight],
+            item 1 tags[SharpKnife] mode:keep flags[MayDegradeLight],
+            item 1 [Base.SmallAnimalBone] flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.Whistle_Bone,
+        }
+    }
+}
+}}
+
+The official [[Mapping]] tools had been found compiled for Windows, Linux and MacOS, and distributed in a secret link (https://projectzomboid.com/tools/) but have since then been locked behind a password. We could assume they are planning on releasing those in the near future, however still no mention of [[AnimZed]].
+
+A page on [[texture pack]]s has been created to document the process of creating or unpacking those. I also made a Python library, using the [[pzmap2dzi]] unpacker as a base, to unpack files directly from Python called [[PZ Unpacker]]. This Python package will be used in the [[ZedScripts|ZedScripts LSP]] in the future to properly validate scripts that use textures in packs.
+
+[[Leaf]] Java mod loader now has a Discord server as it moves into stable. This means the project should be safe long term for usage in [[Java]] modding. A [[ZombieBuddy Leaf Bridge]] mod has also been created by a different modder to provide the ability to use [[ZombieBuddy]] alongside [[Leaf]], thus making it easier to mix mods from both loaders.
+
+Newly documented modding projects:
+* [[Random Sound Events]] - an old API which provided the ability for modders to easily define [[Metagame|meta event]] sounds.
+* [[Fluid Mask By Index API]] - provides the ability to have different fluid masks for the different icon indexes.
+* [[Vehicle Events API]] - an event library for vehicle interactions.
+* A Java mod loader, [[Avrix]], which was created in early 2024 has now been documented on the wiki by its creator.
+
+Smaller changes:
+* [[Gunworks]] now has a documentation available, and a new web-based tool to create a gun mod from zero using Gunworks as a base: [[github:AlexVDefi/gunworks-studio]].
+* [[PZ Survivor Studio]] received a large update with new features and improvements.
+* Ignoring mouse clicks in a UI element has been documented in the [[User Interface#Ignoring click events|UI]] page.
+* [[Zomboid Decompiler]] and [[Torch]] moved repository.
+
+Thanks to the various users contributing to the modding wiki this month:
+* [[User:ZamuroKing|ZamuroKing]] and [[User:NarrikBwah|NarrikBwah]] - contributed to [[Tiledefs used by mods]].
+* [[User:Aoqia|Aoqia]] - documented their new [[Leaf]] Discord link and contributed to [[ZombieBuddy Leaf Bridge]].
+* [[User:Albion|Albion]] - documented their [[Zomboid Decompiler]] and [[Torch]] repository location move.
+* [[User:Brov3r|Brov3r]] - documented their Java mod loader: [[Avrix]].

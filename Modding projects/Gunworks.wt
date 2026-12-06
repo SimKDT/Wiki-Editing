@@ -20,13 +20,18 @@
         }}
         {{Infobox/socials
         | type=github
-        | page=github:Gunworks-Gang/Gunworks-Gang
-        | GitHub repository
+        | page=github:AlexVDefi/gunworks-studio
+        | Gunworks Studio
         }}
         {{Infobox/socials
         | type=steam
         | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3722064198
         | Workshop page
+        }}
+        {{Infobox/socials
+        | type=github
+        | page=github:Gunworks-Gang/Gunworks-Gang
+        | GitHub repository
         }}
     }}
 }}

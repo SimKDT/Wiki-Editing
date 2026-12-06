@@ -1,0 +1,33 @@
+<languages />
+{{Navbar modding}}
+{{Infobox
+| title = PZ Unpacker
+| class = theme-blue
+| 
+    {{Infobox/socials
+    | type=github
+    | page=github:PZ-Wiki-Modding/Unpacker
+    | GitHub repository
+    }}
+    {{Infobox/socials
+    | type = pypi
+    | link=https://pypi.org/project/pz-unpacker/
+    | PyPI package
+    }}
+}}
+<translate>
+<!--T:1-->
+'''PZ Unpacker''' is a Python package which provides the ability to easily unpack provided [[texture pack]]s. The texture pack unpacking code originally came from [[pzmap2dzi]]. You can direcly install this package using pip:
+{{CodeSnip
+| lang=bash
+| code=
+pip install pz-unpacker
+}}
+
+== Navigation == <!--T:2-->
+</translate>
+
+{{Navbox modding}}
+
+{{ll|Category:External tools}}
+{{ll|Category:Modding projects}}
