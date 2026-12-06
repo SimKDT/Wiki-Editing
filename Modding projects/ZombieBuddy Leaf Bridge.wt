@@ -1,0 +1,37 @@
+<languages />
+{{Navbar modding}}
+{{Page version|42.22.2}}
+{{Infobox
+| title = ZombieBuddy Leaf Bridge
+| class = theme-blue
+| 
+    {{Infobox/image
+    | p1 = [[File:ZombieBuddy Leaf Bridge - preview.jpeg]]
+    }}
+
+    {{Infobox/section
+    | id = 1
+    | 1 = Visual Studio Code extension
+    | 2 = 
+        {{Infobox/socials
+        | type = steam
+        | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3820143561
+        | Workshop page
+        }}
+        {{Infobox/socials
+        | type = github
+        | page=github:Stikulzon/zombie-buddy-leaf-bridge
+        | GitHub repository
+        }}
+    }}
+}}
+<translate>
+'''ZombieBuddy Leaf Bridge''' is a mod which provides a bridge between the two mod loaders [[ZombieBuddy]] and [[Leaf]], which makes it possible to run both ZombieBuddy and Leaf Java mods together.
+{{Clear}}
+== Navigation ==
+</translate>
+
+{{Navbox modding}}
+
+{{ll|Category:Java}}
+{{ll|Category:Modding projects}}

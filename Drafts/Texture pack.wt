@@ -1,0 +1,61 @@
+<languages />
+{{Navbar_modding}}
+{{Page version|42.22.2}}
+<translate>
+Files with the extension <code>.pack</code> are texture packs used by the game to store efficiently large amounts of textures. They are most notably used for storing the game [[tile]]s and the [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/item.html#scripts-item-icon icons] of items.
+
+Texture packs need to be stored inside the <code>media/texturepacks</code> folder to be recognized by the game.
+
+== Base game texture packs ==
+The base game has a lot of texture packs, the following ones are the main ones:
+* <code>UI.pack</code> and <code>UI2.pack</code> - contains almost all the item [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/item.html#scripts-item-icon icons] as well as other UI elements like the title or loading screen texts, spiffos, UI elements, guide images and buildable icons.
+* <code>Tiles2x.pack</code> - contains most of the [[tile]] textures, blood, smoke and fire sprites.
+* <code>Tiles2x.floor.pack</code> - contains the floor [[tile]] textures.
+* <code>Overlays2x.pack</code> - contains the overlay [[tile]] textures.
+* <code>Mechanics.pack</code> - contains the mechanics-UI elements.
+* <code>JumboTrees2x.pack</code> and <code>JumboTreesBigs2x.pack</code> - contains the textures for the jumbo trees.
+* <code>ApComUI.pack</code> - contains what seems like outdated item icons.
+* <code>B42ChunkCaching2x.pack</code> and <code>B42ChunkCaching2x.floor.pack</code> - contains ramp textures (unclear what it's used for since ramps are 3D models).
+* <code>Clock2x.pack</code> - contains the textures for the animated clock tiles.
+* <code>IconsMoveables.pack</code> - contains 7 icons which are possibly used for moveables.
+* <code>RadioIcons.pack</code> - contains the icons for the radio items as well as some UI elements related to those.
+* <code>WeatherFx.pack</code> - contains the textures used for the fog effects.
+
+== Texture packs in mods ==
+Mods can use custom texture packs but are required to define them in their [[mod.info]] file using the [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/modinfo.html#scripts-root-modinfo-pack pack] and [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/modinfo.html#scripts-root-modinfo-tiledef tiledef] parameters. Take for example, the following mod structure with a custom pack file:
+{{CodeSnip
+| code =
+📁 MyMod
+    📁 media
+        📁 texturepacks
+            📄 MyMod.pack
+    📄 mod.info
+}}
+
+== Pack viewer ==
+[[File:TileZed - Pack Viewer.png|thumb|Pack Viewer in the official TileZed]]
+
+Viewing the content of texture packs is achieved with the [[Mapping#Mapping tools|mapping tools]], and more specifically with [[TileZed]]. To do so, open TileZed and go in "Tools" in the navigation menu then select ".pack files" and finally "Pack Viewer".
+
+To view the content of a pack file, select in the navigation menu of this pack viewer tool "File" (generally the only option available) and then "Open .pack". After selecting the pack file to open, you should be greeted with a list of the textures contained within the pack, stored inside different categories. Hovering a texture will show its name which is then used by the game to reference it.
+
+=== Unpacking texture packs ===
+[[File:TileZed - Extract pack files.png|thumb]]
+
+Open a texture pack in the Pack Viewer of TileZed and then select "File" in the navigation menu followed by "Extract images...". A menu "Extract .pack Images" will open with a few options:
+* Prefix - a text box that allow you to specify a prefix for filtering images (take for example item icons with <code>Item_</code>). Not providing one will simply extract all the textures.
+* A choice option which allows to select the output format:
+** "Create single tilesheet" (this behavior doesn't work the same as the other one, needs proper documentation for it)
+** "Each tile is a separate image"
+* A checkbox "Tilesheet is 2x" which only appears when select "Create single tilesheet" as the output format. Generally don't touch this as tiles these days are all expected to be 2x.
+* Output Directory - a text box and file explorer to select a folder where the extracted images will be saved.
+
+{{Stub|section=true|Unpacking in tilesheet mode needs to be properly documented.}}
+
+== Navigation ==
+</translate>
+
+{{Navbox modding}}
+
+{{ll|Category:Modding}}
+{{ll|Category:Mapping}}

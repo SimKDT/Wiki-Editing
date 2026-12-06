@@ -1,6 +1,6 @@
-{{LangSwitch}}
+<languages />
 {{Navbar modding}}
-{{Page version|42.21.0}}
+{{Page version|42.22.0}}
 {{About|a LSP for modding Project Zomboid|the outdated extension of similar name|Zed Script|script modding|Scripts}}
 {{Infobox
 | title = ZedScripts
@@ -59,16 +59,33 @@
         }}
     }}
 }}
-'''ZedScripts''' is a [[wikipedia:Language Server Protocol|language server protocol (LSP)]] for the [[Scripts]] syntax. It parses the script files in one or more workspaces and provided libraries in configuration files to tokenize and create tree structures of your scripts to finally provide features like syntax highlighting, code completion, and diagnostics.
+<translate>
+<!--T:1-->
+'''ZedScripts''' is a [[wikipedia:Language Server Protocol|language server protocol (LSP)]] for the {{ll|Scripts}} syntax. It parses the script files in one or more workspaces and provided libraries in configuration files to tokenize and create tree structures of your scripts to finally provide features like syntax highlighting, code completion, and diagnostics. It uses [[PZ Data|pz-scripts-data]] datasets to use the most up-to-date data for scripts validation.
 
-It allows [[Wikipedia:Integrated development environment|IDE]]s such as [[Visual Studio Code]], [[IntelliJ IDEA]] or even [[wikipedia:Vim (text editor)|Vim]] to interact with the script files more intelligently, providing real-time feedback and assistance during development.
+<!--T:2-->
+It allows [[Wikipedia:Integrated development environment|IDE]]s such as {{ll|Visual Studio Code}}, {{ll|IntelliJ IDEA}} or even [[wikipedia:Vim (text editor)|Vim]] to interact with the script files more intelligently, providing real-time feedback and assistance during development.
 
-== Usage ==
-{{Note|You can find detailed documentation on the [[github:PZ-Wiki-Modding/ZedScripts-LSP|ZedScripts-LSP GitHub page]].}}
+<!--T:8-->
+A [https://pygments.org/ Pygments] implementation is also available, which was converted to [[MediaWiki:Common.js|JavaScripts]] for the [[Scripts]] highlights on the wiki.
 
-The easiest method to use it is by installing [[Visual Studio Code]] and then installing the [https://marketplace.visualstudio.com/items?itemName=SimKDT.ZedScripts “ZedScripts” extension by SimKDT]. Script files should automatically get detected as ''ZedScripts'' files as long as they follow a correct [[Mod structure|modding structure]].
+== Usage == <!--T:3-->
+</translate>
 
+{{Note|You can find detailed documentation on the {{ll|github:PZ-Wiki-Modding/ZedScripts-LSP|ZedScripts-LSP GitHub page}}.}}
+
+<translate>
+<!--T:4-->
+The easiest method to use it is by installing {{ll|Visual Studio Code}} and then installing the
+</translate> <translate><!--T:5--> [https://marketplace.visualstudio.com/items?itemName=SimKDT.ZedScripts “ZedScripts” extension by SimKDT]</translate><translate>
+<!--T:6-->
+. Script files should automatically get detected as ''ZedScripts'' files as long as they follow a correct {{ll|Mod structure|modding structure}}.
+
+<!--T:7-->
+{{Clear}}
 == Navigation ==
+</translate>
+
 {{Navbox modding}}
 
 {{ll|Category:External tools}}

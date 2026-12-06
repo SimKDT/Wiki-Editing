@@ -31,26 +31,18 @@ Below are the two most recommended video guide series for mapping that exist, bu
 <translate>
 == Mapping tools == <!--T:5-->
 
-<!--T:6-->
-No releases of the {{ll|Mapping tools (official)|official mapping tools}} have been made for {{ll|Build 42}} but these tools are a public project on GitHub which can be compiled by anyone and are fully usable to make maps. The best is to use one of the available community made tools which are based more or less on the official Build 42 mapping tools:
-* {{ll|Mapping tools (Alree)}} - Created by Alree, they are a fork of the {{ll|Build 41}} official mapping tools and implement changes from the official Build 42 tools.
-* {{ll|Mapping tools (Community Edition)}} - Created by Crater, it is a direct fork of the Build 42 official tools and merges some elements from Alree's tools while also adding improvements on top of that.
-</translate>
+No official public release of the Build 42 mapping tools has been made yet, but the following link was found with official compiled distributions of the mapping tools for both Windows, Mac and Linux: https://projectzomboid.com/tools/.
 
-{{Note|While the official mapping tools for Build 42 are not yet released, the community tools still provide a reliable way to create maps for Build 42, without any serious problems that should arise from moving to the official tools in the future.}}
-
-<translate>
 <!--T:7-->
 {{ll|The Indie Stone}} stated in the {{ll|NEXT STEPS 2}} blog post that the mapping tools should be released after the stable release planned for {{ll|Build 42.20.0}} has received hotfixes and such:
-</translate>
 {{Quote|author={{ll|The Indie Stone}} in the {{ll|NEXT STEPS 2}} blog post|text=After we hit Stable, once hot fixing and such is over, we will be releasing both our latest mapping tools (WorldZed, TileZed, etc.) and our in-house animation editor and integration tool, AnimZed. We believe that having greater control over animations will be of huge benefit to modders looking to unleash their creativity.}}
 
-<translate>
-<!--T:8-->
-An unofficial compilation of the official mapping tools is often distributed by the creator of the {{ll|Mapping tools (Alree)}} on Google Drive links. The latest in date can be found
-</translate> <translate><!--T:9--> [https://drive.google.com/file/d/1fCPFylQbRagLkFqFS1nrk1bGFjlMV0VA/view?usp=drive_link here]</translate><translate>
-<!--T:10-->
-. They do not support that version and simply raw compile it, without providing any changes or bug fixes to it.
+These tools are a public project on GitHub which can be compiled by anyone and are fully usable to make maps. The best is to use one of the available community made tools which are based more or less on the official Build 42 mapping tools:
+* {{ll|Mapping tools (Alree)}} - Created by Alree, they are a fork of the {{ll|Build 41}} official mapping tools and implement changes from the official Build 42 tools.
+* {{ll|Mapping tools (Community Edition)}} - Created by Crater, it is a direct fork of the Build 42 official tools and merges some elements from Alree's tools while also adding improvements on top of that.
+* [https://drive.google.com/file/d/1fCPFylQbRagLkFqFS1nrk1bGFjlMV0VA/view?usp=drive_link Unofficial compilation by Alree] - A direct compilation of the official Build 42 mapping tools project on GitHub by Alree.
+
+{{Note|While the official mapping tools for Build 42 are not yet released publicly, the community tools still provide a reliable way to create maps for Build 42, without any serious problems that should arise from moving to the official tools in the future. The official tools also have bugs and issues that those unofficial tools have already addressed.}}
 
 <!--T:11-->
 [[File:Mapping tools - diagram.png|center|800px|class=logo-dark]]

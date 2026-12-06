@@ -11,68 +11,125 @@ Latest modding news are retrieved manually from a diff comparison between the pr
 == See also ==
 {{ll|Template:ToggleBox}}
 }}
-</noinclude><includeonly>{{ToggleBox|title=<div style="text-align: center;">[[Build 42.22.0]] Modding News (October 27th, 2026)</div>|id=modding-news|class=blue|content=
-''The following modding changes are provided unofficially by parsing the latest [[game files]] for interesting changes that may affect modding or be useful to modders.''
+</noinclude><includeonly>{{ToggleBox|title=<div style="text-align: center;">[[Build 42.23.0-RC1]] Modding News (November 30th, 2026)</div>|id=modding-news|class=blue|content=
+''The following modding changes are provided unofficially by parsing the latest [[game files]] for interesting changes that may affect modding or be useful to modders. They may be incomplete but can be contributed to by anyone that finds something interesting from the current release update.''
 
-* <code>.bik</code> video files can now be loaded from modded files! These can most notably be used by custom maps to show previews of their map in the spawn selection menu.
-* New [[ActionGroup|action groups]] and [[AnimState|anim states]] for animations:
-** climbLadder
-** climbLadderDown
-** forceopendoorleft
-** forceopendoorright
-** forceopengaragedoor
-** forceopenwindow
-* New ButcheringUtil method: {{Code|lang=lua|ButcheringUtil.hasBucket}}
-* <code>.bank</code> sound files moved from <code>media/sound/banks/Desktop</code> to <code>media/sound/banks</code>
-* Tile definition files moved from <code>media</code> to <code>media/tile_definitions</code>
-* New IsoGameCharacter methods which could prove useful:
-** {{Code|lang=java|IsoGameCharacter.forceOpenWindowOrDoor}}
-** {{Code|lang=java|IsoGameCharacter.getClimbLadderDown}}
-** {{Code|lang=java|IsoGameCharacter.isClimbingLadder}}
-** {{Code|lang=java|IsoGameCharacter.isClimbingDownLadder}}
-** {{Code|lang=java|IsoGameCharacter.getClimbZ}}
-** {{Code|lang=java|IsoGameCharacter.faceThisEdgeElement}}
-** {{Code|lang=java|IsoGameCharacter.getPrimaryHandMask}} and {{Code|lang=java|IsoGameCharacter.getSecondaryHandMask}}
-** {{Code|lang=java|IsoGameCharacter.setPrimaryHandMask}} and {{Code|lang=java|IsoGameCharacter.setSecondaryHandMask}}
-** {{Code|lang=java|IsoGameCharacter.canPerformHandToHandCombat}} (moved from IsoPlayer)
-** {{Code|lang=java|IsoGameCharacter.canPerformHandToHandCombatWithPrimary}} and {{Code|lang=java|IsoGameCharacter.canPerformHandToHandCombatWithSecondary}}
-** {{Code|lang=java|IsoGameCharacter.dropHandItemForHandToHand}}
-** {{Code|lang=java|IsoGameCharacter.isNotHoldingHandWeapon}}
-** {{Code|lang=java|IsoGameCharacter.isHeadCameraZ}} and {{Code|lang=java|IsoGameCharacter.setHeadCameraZ}}
-** {{Code|lang=java|IsoGameCharacter.getBaseForceOpenChance}}
-** {{Code|lang=java|IsoGameCharacter.exertForForcing}}
-* New IsoPlayer methods which could prove useful:
-** {{Code|lang=java|IsoPlayer.isPlayer}} (static method, can pass any object instance)
-** {{Code|lang=java|IsoPlayer.syncClothing}}
-** {{Code|lang=java|IsoPlayer.findPlayerMP}} (seems to provide a method to find a specific player based on comparison parameters), example usage in new method {{Code|lang=java|IsoPlayer.anyPlayerMP}}
-** {{Code|lang=java|IsoPlayer.isClimbLoop}}
-* New IsoPropertyTypes:
-** {{Code|lang=java|IsoPropertyType.LADDER_N}}
-** {{Code|lang=java|IsoPropertyType.LADDER_S}}
-** {{Code|lang=java|IsoPropertyType.LADDER_E}}
-** {{Code|lang=java|IsoPropertyType.LADDER_W}}
-* New InventoryItem methods which could prove useful:
-** {{Code|lang=java|InventoryItem.isAvailableFluidContainer}}
-** {{Code|lang=java|InventoryItem.isHeavyItem}}
-** {{Code|lang=java|InventoryItem.canPerformHandToHandWithItem}}
-** {{Code|lang=java|InventoryItem.awardMaintenanceXP}}
-* Other random class notable methods:
-** {{Code|lang=java|IsoMovingObject.getFallZ}}
-** {{Code|lang=java|IsoObject.isType}}
-* New cheat available in the [[Lua debugger]]: IgnoreFalling
+* <code>getModStorage</code> global method was added to retrieve a mod-specific storage location that allows mods to store and access data specifically for their mod. 
+** These data will be stored inside the [[Game files#Cache folder]] in a subfolder named <code>mod_storage</code>, followed by another subfolder named with the passed [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/modinfo.html#scripts-root-modinfo-id mod ID]. Calling the method without passing the mod ID will return the storage location for the calling mod.
+{{CodeSnip
+|code=
+📁 Zomboid
+    📁 mod_storage
+        📁 <mod_ID>
+            ...
+}}
+** Replaces <code>getModFileWriter</code>.
+** A ModStorage instance is returned that allows you to do specific actions.
+** Mod IDs are limited to only valid characters to be able to use ModStorage. Only alphanumeric characters <code>A-Za-z0-9</code>, with a single dashes, dot or underscore as separators, are allowed in mod IDs. No spaces, brackets or other symbols in the name.
+** Files can be opened in writing mode or in appender mode (<code>ModStorage.writer(name)</code> and <code>ModStorage.appender(name)</code>).
+** Use <code>ModStorage.reader(name)</code> to read the contents of a file. This returns a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html BufferedReader] instance for reading the file contents.
+** Use <code>ModStorage.dataOutput(name)</code> to get a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/DataOutputStream.html DataOutputStream] instance for writing binary data to a file and <code>ModStorage.dataInput(name)</code> to get a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/DataInputStream.html DataInputStream] instance for reading binary data from a file.
+** Check existance with <code>ModStorage.exists(name)</code> and delete with <code>ModStorage.delete(name)</code> (returns a boolean when the file was successfully deleted).
+** List files using <code>ModStorage.list(directory)</code>
+** A blacklist of file extensions that are not allowed to be written there are stored inside the ModStorage class:
+{{ToggleBox
+|title=List of blacklisted file extensions
+|collapsed=true
+|class=blue
+|content=
+<div class="list-columns" style="column-width:100px; max-width:900px;">
+* <code>app</code>
+* <code>bat</code>
+* <code>cmd</code>
+* <code>com</code>
+* <code>command</code>
+* <code>dll</code>
+* <code>dylib</code>
+* <code>exe</code>
+* <code>jar</code>
+* <code>js</code>
+* <code>jse</code>
+* <code>lnk</code>
+* <code>msi</code>
+* <code>pif</code>
+* <code>ps1</code>
+* <code>reg</code>
+* <code>scr</code>
+* <code>sh</code>
+* <code>so</code>
+* <code>vbe</code>
+* <code>vbs</code>
+* <code>wsf</code>
+* <code>wsh</code>
+</div>
+}}
 * Newly exposed classes:
-** {{Code|lang=java|ForceOpenState}}
-** {{Code|lang=java|ForceOpenState.ForcingType}}
-** {{Code|lang=java|ILockableDoor}}
-** {{Code|lang=java|IForceableDoor}}
-** {{Code|lang=java|IForceablePortal}}
-** {{Code|lang=java|GridSquareEdgeElement}}
-* Global methods:
-** {{Code|lang=java|isPlayerProfileReceived}}
-** {{Code|lang=java|deletePlayerSave}} (removed)
-** {{Code|lang=java|createStory}} (removed)
-** {{Code|lang=java|rejectMedicalCheck}}
-* New animnode conditions and events, see [[github:PZ-Wiki-Modding/pz-animsets-parser/commit/6f8cc42f2d5b890fae1ed048dd446862e5c71517|here]] for the details.
-* New item tags and sound keys, see [[github:PZ-Wiki-Modding/pz-java-parser/commit/d6bf6e480d621c887912d58338dff8bc9fa54f76|here]] for the details.
-* New [[Lua event]]: <code>OnElectricityChanged</code>
-}}<includeonly/>
+** <code>ModStorage</code>
+** Yea sorry that's it...
+* New global methods:
+** <code>getModStorage(modID)</code> or <code>getModStorage()</code>
+** <code>updatePingToServer</code>, <code>updateVisiblePingToServer</code>, <code>savePublicServerPings</code>, <code>getServerPingUpdates</code>
+** <code>getPublicServersList</code> (not new but majorily changed), <code>requestPublicServersList</code>, <code>getPublicServersListUpdates</code>
+** <code>isHelicopterActive</code>
+* Some methods are now limited to being called by mods for security reasons (<code>LuaManager.disallowModCallers()</code>). This is checked by finding out if the method is being called from a mod found in the stacktrace. Some of these include:
+** In LuaManager, a lot that were limited are related to save and data manipulations:
+*** <code>reloadLuaFile</code> and <code>reloadServerLuaFile</code>
+*** <code>deleteDatabase</code> and <code>deletePlayerFromDatabase</code>
+*** <code>checkPlayerExistsInDatabase</code>, <code>createWorld</code>
+*** <code>deleteSave</code>, <code>getSaveDirectory</code>, <code>deleteAllGameModeSaves</code>, <code>checkSaveFolderExists</code> and <code>checkSaveFileExists</code>
+*** <code>manipulateSavefile</code>, <code>getLastPlayedDate</code>, <code>getTextureFromSaveDir</code>, <code>getSaveInfo</code>, <code>renameSavefile</code>
+*** <code>setSavefilePlayer1</code>, <code>getServerSavedWorldVersion</code>
+*** <code>showFolderInDesktop</code>
+** A bunch of methods related to manipulating sandbox option presets and server settings
+** Directory and file deletion from <code>deleteDirectory</code> and <code>deleteFile</code>
+** Writing to configuration files
+** Saving Texture file instances
+** Erosion read and writing configurations
+** Writing and reading scripts for the attachment editor
+** Loading and saving server options and settings
+** Loading a specific script file
+** XML files writers
+* [[Lua event]]s:
+** Renamed <code>OnDoTileBuilding2</code> to <code>OnDoTileBuilding_Keyboard</code>
+** Renamed <code>OnDoTileBuilding3</code> to <code>OnDoTileBuilding_Joypad</code>
+* Potentially breaking changes to channel scripting (needs more information). Notably radio channels no longer default to a frequency of <code>-1</code>, undefined category and unnamed channels to <code>Unnamed channel</code> 
+* New craft recipe tag <code>WallLike</code> (used for building recipes)
+* Items that are pack items now have [[mod data]] accessible with some information: <code>packedItem</code>, <code>packedItemCondition</code>, <code>packedItemFavorite</code>
+* New class related to weapons <code>ChamberRoundType</code>
+* [[Item (scripts)|Item scripts]]
+** New properties: <code>AttachSound</code> and <code>DetachSound</code> which are used to setup a sound to be played when attaching or detaching items from the hotbar. 
+*** A global table <code>WeaponAttachmentPoint_SlotTypeToParameterValue</code> is also available to provide values to specific slot definition types but is unclear yet what the values are for.
+*** <code>WeaponAttachmentPoint_SlotTypeToParameterValue</code> values go from 0.0 for back to 1.0 for small belt and 2.0 for holsters.
+*** <code>WeaponAttachmentPoint_SlotTypeToParameterValue</code> value access defaults to <code>SmallBeltLeft</code>.
+** New property: <code>chamberRoundType</code> to define the round chambering type
+*** Available values are: <code></code> (empty), <code>LoadChamberHandgun</code>, <code>LoadChamberLeverAction</code>, <code>LoadChamberM16</code>, <code>LoadChamberRifle</code>
+*** There is no way to add new chamber round types due to the class <code>ChamberRoundType</code> not being exposed to [[Lua (API)#Exposed elements|Lua]].
+* There's been lots of changes to the <code>SoundKey</code> class (unexposed) and how the game seems to handle sound attribution to specific keys or reactions.
+** Unclear yet how this might affect modding, if it affects it in any way.
+** New class <code>WeaponSoundKeys</code> created related to these changes where specific weapon events have enums used to attribute sounds from <code>SoundKey</code> to them.
+* New methods to [https://albion.codeberg.page/PZ-JavaDocs/zombie/iso/objects/IsoHutch.html IsoHutch]: <code>replaceEgg</code> and <code>removeEgg</code>.
+* [https://albion.codeberg.page/PZ-JavaDocs/zombie/iso/areas/IsoRoom.html IsoRoom] instances can have their alarm forced to be triggered with <code>forceAlarm</code>.
+* You now two new methods for [https://albion.codeberg.page/PZ-JavaDocs/zombie/iso/areas/IsoBuilding.html IsoBuilding]: <code>turnOffLightsAndUnplug</code> and <code>removeZombies</code>.
+* You can quickly get a count of items in an [https://albion.codeberg.page/PZ-JavaDocs/zombie/inventory/ItemContainer.html ItemContainer] or [https://albion.codeberg.page/PZ-JavaDocs/zombie/inventory/types/InventoryContainer.html InventoryContainer] thanks to a new method <code>getItemCount</code>. You can also now quickly access an item by index thanks to another new method <code>getItem(index)</code>. 
+* For [https://albion.codeberg.page/PZ-JavaDocs/zombie/inventory/ItemContainer.html ItemContainer], you can quickly retrieve the first active hotbar radio via a new method <code>getFirstActiveHotbarRadio</code>.
+* [https://albion.codeberg.page/PZ-JavaDocs/zombie/inventory/types/InventoryContainer.html InventoryContainer] has new methods:
+** <code>generateLoot</code> which rolls random loot based on its distribution definition.
+** <code>addToProcessItems</code> and <code>removeFromProcessItems</code>
+* Inside [https://albion.codeberg.page/PZ-JavaDocs/zombie/core/Core.html Core] there are a few new interesting elements:
+** Game version can now have suffixes (i.e. <code>-RC1</code>)
+** A new <code>breakModGameVersion</code> field was defined (previously was hardcoded inside the method to access it). Maybe will be expanded ?
+** <code>getGameAndBuildVersion</code> method was removed
+* You can check in an [https://albion.codeberg.page/PZ-JavaDocs/zombie/core/skinnedmodel/visual/AnimalVisual.html AnimalVisual] whenever its skin is removed with <code>isSkinRemoved</code>.
+* New [https://albion.codeberg.page/PZ-JavaDocs/zombie/characters/IsoPlayer.html IsoPlayer] methods:
+** <code>teleportToNonCorruptChunk</code>, <code>teleportToNonCorruptChunkWithinRange</code>, <code>tryTeleportFromCorruptChunk</code>
+** <code>teleportToClosestSpawnPoint</code>
+}}
+{{ToggleBox|title=<div style="text-align: center;">[[Build 42.23.0-RC2]] Modding News (December 5th, 2026)</div>|id=modding-news2|class=blue|content=
+''The following modding changes are provided unofficially by parsing the latest [[game files]] for interesting changes that may affect modding or be useful to modders. They may be incomplete but can be contributed to by anyone that finds something interesting from the current release update.''
+
+* <code>Core.quit</code> (quits the game) method is now allowed again to be called by mods which was notably used by mods that restart servers automatically on Workshop items updates.
+* <code>renamedFromId</code> added to [[mod.info]] file which allows mods to specify an ID to be used for ModStorage access instead of the current mod ID.
+** This is used as a fallback for mods when they moved their mod ID
+** The probably more common use case however is to have an "invalid" mod ID (see modding changes of [[Build 42.23.0-RC1]]) and still have a valid mod ID available to use.
+}}
+<includeonly/>

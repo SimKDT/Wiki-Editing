@@ -86,8 +86,16 @@ print(item:getModData().MyCustomOption) -- outputs: This is custom label
 == Display name == <!--T:15-->
 
 <!--T:16-->
-To add a name to display for your item, you need to add the item full type, that is its <code>module.id</code>, inside the [https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#itemname ItemName] translation file. Taking the example from above, your translation file would be:
+To add a name to display for your item, you need to add the item full type, that is its <code>module.id</code>, inside the [https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#itemname ItemName] translation file. Taking the example from above, your [[translation]] file would be:
 </translate>
+{{CodeSnip|code=
+📁 media
+    📁 lua
+        📁 shared
+            📁 Translate
+                📁 EN
+                    📄 ItemName.json
+}}
 {{CodeSnip
 | lang = json
 | code = 

@@ -1,0 +1,229 @@
+<languages />
+{{Navbar modding}}
+{{Page version|42.22.2}}
+{{Infobox
+| title = ZombieBuddy
+| class = theme-blue
+| {{Infobox/image
+    | p1 = [[File:ZombieBuddy - icon.png]]
+    }} 
+    {{Infobox/section
+    | id = 2
+    | 1 = Main links
+    | 2 =
+        {{Infobox/socials
+        | type=steam
+        | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853
+        | Steam Workshop
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZombieBuddy/releases/
+        | Windows installer
+        }}
+    }}
+
+    {{Infobox/section
+    | id = 2
+    | 1 = Mods using ZombieBuddy
+    | 2 =
+        {{Infobox/socials
+        | type=steam
+        | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3622986450
+        | Zed's Better FPS
+        }}
+        {{Infobox/socials
+        | type=steam
+        | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3619923478
+        | ZBMacOSHideMenuBar
+        }}
+        {{Infobox/socials
+        | type=steam
+        | link=https://steamcommunity.com/sharedfiles/filedetails/?id=3619913448
+        | Zed's Better Workshop Upload
+        }}
+    }}
+
+   {{Infobox/section
+    | id = 2
+    | 1 = Modding resources
+    | 2 =
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZombieBuddy/
+        | Source code
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBHelloWorld
+        | Example mod
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBSpec
+        | ZBSpec mod testing framework
+        }}
+    }}
+
+    {{Infobox/section
+    | id = 1
+    | 1 = Development repositories
+    | 2 =
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBBetterFPS
+        | ZBBetterFPS
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBLuaPerfMon
+        | ZBLuaPerfMon
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBetterWorkshopUpload
+        | ZBetterWorkshopUpload
+        }}
+        {{Infobox/socials
+        | type=github
+        | link=https://github.com/zed-0xff/ZBMacOSHideMenuBar
+        | ZBMacOSHideMenuBar
+        }}
+    }}
+}}
+<translate>
+<!--T:1-->
+'''ZombieBuddy''' is a {{ll|Java}} agent that enables annotation-based patching for Project Zomboid. It allows mod developers to inject custom code into any game method using simple {{Code|@Patch}} annotations with {{Code|OnEnter}}  and {{Code|OnExit}} hooks, without needing to replace entire game classes. This makes mods more resilient to game updates since only the specific hook points need to be maintained rather than full class rewrites.
+
+<!--T:5-->
+ZombieBuddy has been tested on game versions 42.12 and 42.13.
+
+<!--T:6-->
+ZombieBuddy is distributed via the {{ll|Steam Workshop}}, making it easy for users to keep it updated. Mods that depend on ZombieBuddy can also be distributed via Workshop - users just need to complete the one-time installation process.
+
+== Installation == <!--T:7-->
+
+=== Windows (Automated) === <!--T:8-->
+
+<!--T:9-->
+#Subscribe to ZombieBuddy on the {{ll|Steam Workshop}}.
+#Close Steam completely.
+#Navigate to the mod folder and run {{Code|ZombieBuddyInstaller.exe}}.
+#Start Steam and launch the game.
+
+=== Windows (Manual) === <!--T:11-->
+
+<!--T:12-->
+#Subscribe to ZombieBuddy on the {{ll|Steam Workshop}}.
+#Copy {{Code|ZombieBuddy.jar}} and {{Code|zbNative.dll}} from the mod's {{Code|libs/}} folder to your Project Zomboid installation folder.
+#In Steam, right-click Project Zomboid → Properties → Launch Options, add:
+</translate>
+{{CodeSnip
+| lang = bash
+| code =
+-agentlib:zbNative --
+}}
+
+<translate>
+=== macOS === <!--T:16-->
+
+<!--T:17-->
+#Subscribe to ZombieBuddy on the {{ll|Steam Workshop}}.
+#Copy {{Code|ZombieBuddy.jar}} from the mod's {{Code|libs/}} folder to:
+</translate>
+{{CodeSnip
+| lang = bash
+| code =
+~/Library/Application Support/Steam/steamapps/common/ProjectZomboid/Project Zomboid.app/Contents/Java/
+}}
+<translate>
+#In Steam, right-click Project Zomboid → Properties → Launch Options, add:
+</translate>
+{{CodeSnip
+| lang = bash
+| code =
+-javaagent:ZombieBuddy.jar --
+}}
+<translate>
+
+=== Linux === <!--T:21-->
+
+<!--T:22-->
+# Subscribe to ZombieBuddy on the {{ll|Steam Workshop}}.
+# Copy {{Code|ZombieBuddy.jar}} from the mod's {{Code|libs/}} folder to:
+</translate>
+{{CodeSnip
+| lang = bash
+| code =
+~/.steam/steam/steamapps/common/ProjectZomboid/
+}}
+<translate>
+# In Steam, right-click Project Zomboid → Properties → Launch Options, add:
+</translate>
+{{CodeSnip
+| lang = bash
+| code =
+-javaagent:ZombieBuddy.jar --
+}}
+<translate>
+
+== Creating ZombieBuddy mods == <!--T:26-->
+
+<!--T:27-->
+ZombieBuddy mods use Java annotations to define patches. A basic patch looks like:
+</translate>
+
+{{CodeSnip
+| lang = java
+| code =
+package my.example.pkg;
+
+import me.zed_0xff.zombie_buddy.Patch;
+
+import zombie.ui.TextManager;
+import zombie.ui.UIFont;
+
+/**
+ * Patch the main menu background rendering to draw our Hello World text
+ */
+@Patch(className = "zombie.gameStates.MainScreenState", methodName = "renderBackground")
+public class Patch_MainScreenState {
+    @Patch.OnExit
+    public static void exit() {
+        TextManager.instance.DrawString(UIFont.Medium, 0, 0, "Hello World from ZBHelloWorld!", 1.0, 1.0, 1.0, 1.0);
+    }
+}
+}}
+
+<translate>
+<!--T:28-->
+Patches can access and modify method arguments using {{Code|@Patch.Argument}}, access {{Code|this}}  using {{Code|@Patch.This}}, and modify return values using {{Code|@Patch.Return}}. See the [https://github.com/zed-0xff/ZombieBuddy GitHub repository] for full documentation and examples.
+
+=== mod.info Configuration === <!--T:35-->
+
+<!--T:36-->
+Add these entries to your{{Code|mod.info}} file:
+</translate>
+{{CodeSnip
+| lang = ini
+| code =
+require=\ZombieBuddy
+javaJarFile=media/java/client/build/libs/client.jar
+javaPkgName=my.example.pkg
+zbVersionMin=1.5.0
+}}
+
+<translate>
+== See also == <!--T:38-->
+
+<!--T:39-->
+* {{ll|Leaf}}
+* {{ll|ZombieBuddy Leaf Bridge}}
+
+== Navigation == <!--T:40-->
+</translate>
+
+{{Navbox modding}}
+
+{{ll|Category:Java}}
+{{ll|Category:Modding projects}}
