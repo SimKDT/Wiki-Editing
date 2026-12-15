@@ -1,0 +1,83 @@
+<languages />
+{{Navbar modding}}
+{{Page version|42.23.0}}
+<translate>
+'''Mod storage''' is a tool used by mods to store permanent files on the user's computer. The files are stored in a folder inside the [[Game files#Cache folder|cache folder]], in a subfolder <code>mod_storage/<MOD_ID></code> based on the provided mod ID in the [[mod.info]] file.
+{{CodeSnip
+| code=
+📁 Zomboid
+    📁 mod_storage
+        📁 <MOD_ID>
+            ...
+}}
+
+To access a ModStorage instance, you should use the global method <code>getModStorage</code> which retrieves the ModStorage instance of the last mod in the stacktrace (if called from your files, then your mod):
+{{CodeSnip
+|lang=lua
+|code=
+local storage = getModStorage()
+}}
+
+Alternatively, you can retrieve the ModStorage instance of another mod using the same function but providing as a first argument the mod ID of the other mod:
+{{CodeSnip
+|lang=lua
+|code=
+-- retrieve the ModStorage instance of a specific mod
+local storage = getModStorage("thatothermodid")
+}}
+
+{{Note|type=warn|Mod IDs are limited to only valid characters to be able to use ModStorage. Only alphanumeric characters <code>a-z0-9</code>, with a single dashes, dot or underscore as separators, are allowed in mod IDs. No spaces, brackets or other symbols in the name.}}
+
+You can check file existance with <code>ModStorage.exists(name)</code> and delete with <code>ModStorage.delete(name)</code> (returns a boolean when the file was successfully deleted). You can list files using <code>ModStorage.list(directory)</code>
+
+A blacklist of file extensions that are not allowed to be written there are stored inside the ModStorage class:
+<div class="list-columns" style="column-width:100px; max-width:900px;">
+* <code>app</code>
+* <code>bat</code>
+* <code>cmd</code>
+* <code>com</code>
+* <code>command</code>
+* <code>dll</code>
+* <code>dylib</code>
+* <code>exe</code>
+* <code>jar</code>
+* <code>js</code>
+* <code>jse</code>
+* <code>lnk</code>
+* <code>msi</code>
+* <code>pif</code>
+* <code>ps1</code>
+* <code>reg</code>
+* <code>scr</code>
+* <code>sh</code>
+* <code>so</code>
+* <code>vbe</code>
+* <code>vbs</code>
+* <code>wsf</code>
+* <code>wsh</code>
+</div>
+
+== Writing ==
+Writing to files can be achieved in two different modes:
+* Writing mode (<code>ModStorage.writer(filename)</code>)
+* Appender mode (<code>ModStorage.appender(filename)</code>)
+
+In writing mode, you will overwrite the entire content of the file when writing to the file, but in appender mode you will simply add text at the end of this file.
+
+These functions return a <code>LuaManager.GlobalObject.LuaFileWriter</code> instance that allows you to write to the file.
+
+== Reading ==
+Reading a file's content is achieved using <code>ModStorage.reader(name)</code> which returns a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html BufferedReader] instance for reading the file content.
+
+== Binary ==
+You can read and write binary data using <code>ModStorage.dataOutput(name)</code> to get a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/DataOutputStream.html DataOutputStream] instance for writing binary data to a file and <code>ModStorage.dataInput(name)</code> to get a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/DataInputStream.html DataInputStream] instance for reading binary data from a file.
+
+== See also ==
+* [[Mod data]]
+
+== Navigation ==
+</translate>
+
+{{Navbox modding}}
+
+{{ll|Category:Lua (API)}}

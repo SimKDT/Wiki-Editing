@@ -132,4 +132,41 @@ Latest modding news are retrieved manually from a diff comparison between the pr
 ** This is used as a fallback for mods when they moved their mod ID
 ** The probably more common use case however is to have an "invalid" mod ID (see modding changes of [[Build 42.23.0-RC1]]) and still have a valid mod ID available to use.
 }}
+{{ToggleBox|title=<div style="text-align: center;">[[Build 42.23.0-RC3]] Modding News (December 9th, 2026)</div>|id=modding-news3|class=blue|content=
+''The following modding changes are provided unofficially by parsing the latest [[game files]] for interesting changes that may affect modding or be useful to modders. They may be incomplete but can be contributed to by anyone that finds something interesting from the current release update.''
+
+* The auto sorter of the mod manager was modified to possibly improve [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodbefore loadModBefore] usage. (needs more information on what this actually improved)
+* [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/option.html Option] blocks ID cannot contain equal signs and now throws a warning and skips the option if done so. There was a few changes related to sandbox options, so make sure to verify that your mod's sandbox options are still working as intended.
+* Some bytes access methods are now hidden from Lua (likely for security reasons): <code>GameWindow.getEncodedBytesUTF</code>, <code>InventoryItem.getByteData</code>
+* Similarly, byte manipulation methods from the Matrix math methods have been hidden from Lua as well (i.e. <code>Matrix4d</code>, <code>Matrix3d</code>...).
+* [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-require required], [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-incompatible incompatible], [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodbefore loadModBefore] and [https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodafter loadModAfter] fields now check for duplicate entries, and if any are found, a warning is printed in the console.
+}}
+{{ToggleBox|title=<div style="text-align: center;">[[Build 42.23.0-RC4]] Modding News (December 10th, 2026)</div>|id=modding-news4|class=blue|content=
+''The following modding changes are provided unofficially by parsing the latest [[game files]] for interesting changes that may affect modding or be useful to modders. They may be incomplete but can be contributed to by anyone that finds something interesting from the current release update.''
+
+* Removed the limitations introduced in previous RC1 to RC3 pre-releases that stopped specific Java functions from running if a mod was present in the stacktrace.
+** The function <code>LuaManager.disallowModCallers</code> is now removed and no longer used in variousclasses to limit their calls.
+** For example this now allows you again to use <code>reloadLuaFile</code>.
+** Some limited methods now have different limitations. For example the [[Annotated map editor]] ({{Key|F8}}) is now locked behind [[debug mode]], same for the [[Vehicle editor]] ({{Key|F7}}). <code>ScriptManager.LoadFile</code> is now hidden from Lua instead of being locked from mods since it's not used in the official Lua anyway.
+** This notably unlocks the ability to delete saves.
+** See following explanation from Grum:
+{{Quote|author=[https://discord.com/channels/136501320340209664/232196827577974784/1581236360260354201 Grum on the official Discord]|text=
+Heads up on the RC4 changes, all of the 'you cannot run this code because you are mod' have been reverted as it didn't go well with how modders are forced to do certain things currently and there were some unforeseen gaps (callbacks by strings mostly) that couldn't ever work with it easily.}}
+* New class (exposed to the Lua): <code>GameFile</code>. Handles the configuration files writing/reading for the game in the [[Game files#Cache folder|Lua cache folder]], which are configuration files that can be read and written to from the Lua specifically.
+** This replaces <code>LuaManager.GAME_CACHE_FILES</code> which had been introduced in the past RC1 to RC3 pre-release patches.
+** <code>LuaManager.legacyModStorage</code> is now only usable by mods as the game will never use this function, and this function raises an error if not used by a mod (mod found in the stacktrace). It's used as the fallback for the following functions: <code>LuaManager.getFileOutput</code>, <code>LuaManager.getFileReader</code>, <code>LuaManager.listFilesInZomboidLuaDirectory</code>, <code>LuaManager.getFileWriter</code> and <code>LuaManager.getFileInput</code>.
+* Similarly, another class exposed to the Lua was created with the different default folders used by the game ([[Game files#Cache folder|cache dir]], [[Mod structure#Workshop folder|workshop 'staging' folder]]...): <code>FileRoot</code>. This can also be accessed by mods.
+* New iterator function <code>iter</code> which is used by the base game to iterate over a [https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html List] instance.
+** This is currently used by the game for parsing lines in a file using the new <code>GameFile.lines</code> method which returns a List instance of the lines of the file being read.
+** Here's an example usage:
+{{CodeSnip
+| lang = lua
+| code =
+-- imagine a variable var which is a List instance
+for i, v in iter(var) do
+    -- do stuff
+end
+}}
+* Fixed typo in <code>LuaJavaClassExposer</code> (<code>notifyALl</code> -> <code>notifyAll</code>, wink wink [https://discord.com/channels/136501320340209664/1476602902607954043/1580022337804173323 aoqia])
+}}
 <includeonly/>

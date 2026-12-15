@@ -1,15 +1,15 @@
 <languages />
 {{Navbar_modding|no-news=}}
-{{Page version|42.21.0}}
+{{Page version|42.22.2}}
 {{About|an overview about modding|PZwiki project|PZwiki:Project Modding}}
 <translate>
 
 <!--T:1-->
-[[File:SpiffosWorkshop.png|link=https://steamcommunity.com/app/108600/workshop/|frame|right|Spiffo's Workshop is the home of [[Project Zomboid]] mods on {{ll|Steam}}]]
+[[File:SpiffosWorkshop.png|link=https://steamcommunity.com/app/108600/workshop/|frame|right|Spiffo's Workshop is the home of [[Project Zomboid]] mods on {{ll|Steam}}.]]
 Modding is the process of creating new content by creating {{ll|mods}} for a game. For Project Zomboid, modding is a natively integrated part of the game with a mod manager and an API to allow modders to create a various quantity of content, from simple items to complex systems. Mods are usually uploaded to the {{ll|Spiffo's Workshop}} which serves as the official method for sharing mods with the community.
 {{Clear}}
 == Latest modding news ==
-You have found something interesting for modding and want to document it ? Feel free to contribute to the modding news from the [[:Template:ModdingNews|Modding News template]].
+You have found something interesting for modding and want to document it? Feel free to contribute to the modding news from the [[:Template:ModdingNews|Modding News template]].
 {{ModdingNews}}
 
 == Terms & Conditions == <!--T:5-->
@@ -25,15 +25,15 @@ By modding Project Zomboid, you also agree with the '''{{ll|pz:blog/modding-poli
 <!--T:9-->
 * The Indie Stone reserves the right to implement any features in the game, irrespective of whether mods exist that accomplish the same goal.
 * Modders are solely responsible for their mod, including (but not limited to) compliance with any hosting platforms (such as Steam Workshop). They are also responsible for obtaining third party consents for any third party materials in the mod. Legally, we have to ask that modders to ‘represent and warrant’ (i.e., promise legally) that their mod is their own original work and any third party contents are fully and properly licensed by the modder.
-* Creation of mods is subject to our
-</translate> <translate><!--T:10--> [https://projectzomboid.com/blog/modding-policy/ modding policy]</translate><translate><!--T:11-->
-, which may be updated from time to time with any technical requirements regarding how PZ mods must work.
+* Creation of mods is subject to our [https://projectzomboid.com/blog/modding-policy/ modding policy], which may be updated from time to time with any technical requirements regarding how PZ mods must work.
 * Project Zomboid modders are free to receive monetary/gift donations from the players who use their releases, and appreciate the time and effort put into them. However, having mods created exclusively for those who choose to donate (or separate ‘in-mod’ content and bonuses) is not allowed. Mod creators cannot sell modifications to Project Zomboid.
 
-=== Know your rights ===
+=== Know your rights === <!--T:50-->
 
+<!--T:51-->
 When you create a mod, you own it! Whenever it has been released or not, you retain the rights associated to it, and as such anyone reposting your mod without your rights by default expose themselves to potential legal actions from your end. Often this will simply be a DMCA takedown notice that you can file to Steam for example.
 
+<!--T:52-->
 Below are some useful resources and tips on how to protect your rights as a mod creator:
 * The modding policy already details some basic rights that modders have by default, notably:
 ** It is not because you do not sell your work, that anyone can freely modify or distribute it without your permission.
@@ -41,11 +41,36 @@ Below are some useful resources and tips on how to protect your rights as a mod 
 ** Any public or semi-private [[Modpack|modpack]] must have clear permissions and licensing for all included mods, ensuring that the original mod creators have granted the necessary rights for redistribution and modification.
 ** If your mod is abandonned and broken, any modder willing to take over its maintenance must have done everything in their power to contact the original creator and obtain the necessary permissions before proceeding with the maintenance, if no clear licensing or permissions are provided by the original creator. You must also contact the Project Zomboid Steam's moderation team to inform them of the situation and of your intentions.
 * Licensing your mod clearly is a good idea. If you want anyone to be able to use, modify, or distribute your mod, or specify any specific restrictions, make sure to write it down somewhere. This is usually done through a license file included with your mod, or in your mod's repository. You can learn more about the different types of licenses available on [https://choosealicense.com/ choosealicense.com].
-* [[The Indie Stone]] provides template images in [[BBCode]] that you can use in your mod's [[Steam Workshop|Steam]] description to license your mod easily. You can find these templates in the official forums [[forums:topic/2530-mod-permissions/|here]]. The available templates are as follows:
-** Free-For-All - anyone can modify and distribute without restrictions. Credit is optional but appreciated.
-** Credit where it's due - anyone can modify and distribute your mod, but they must give you proper credit for your work within the files of the mod.
-** Ask For Permission - anyone can modify and distribute your mod, but they must obtain your explicit permission before doing so.
-** On Lockdown - no one is allowed to modify or distribute your mod.
+
+=== Mod permissions ===
+
+[[The Indie Stone]] provides template images in [[BBCode]] that you can use in your mod's [[Steam Workshop|Steam]] description to license your mod easily. The templates were originally shared in the official forums [[forums:topic/2530-mod-permissions/|here]] but those do not work properly and can't be used directly. 
+
+The image files are archived in the [[github:PZ-Wiki-Modding/Archive.Project-Zomboid-Modding/tree/main/ModPermissions|PZ Modding Archives]]. Below are the fixed [[BBCode]] templates and their associated image:
+[[File:Mod permission -  Free For All.png|frame|center|Free-For-All - anyone can modify and distribute without restrictions. Credit is optional but appreciated.]]
+{{CodeSnip
+| lang=html
+|code=
+[url=http://theindiestone.com/forums/index.php/topic/103789-mod-permissions/][img]https://raw.githubusercontent.com/PZ-Wiki-Modding/Archive.Project-Zomboid-Modding/refs/heads/main/ModPermissions/FreeForAll.png[/img][/url]
+}}
+[[File:Mod permission -  Credit Where Its Due.png|frame|center|Credit where it's due - anyone can modify and distribute your mod, but they must give you proper credit for your work within the files of the mod.]]
+{{CodeSnip
+| lang=html
+|code=
+[url=http://theindiestone.com/forums/index.php/topic/103789-mod-permissions/][img]https://raw.githubusercontent.com/PZ-Wiki-Modding/Archive.Project-Zomboid-Modding/refs/heads/main/ModPermissions/CreditWhereItsDue.png[/img][/url]
+}}
+[[File:Mod permission -  Ask For Permission.png|frame|center|Ask For Permission - anyone can modify and distribute your mod, but they must obtain your explicit permission before doing so.]]
+{{CodeSnip
+| lang=html
+|code=
+[url=http://theindiestone.com/forums/index.php/topic/103789-mod-permissions/][img]https://raw.githubusercontent.com/PZ-Wiki-Modding/Archive.Project-Zomboid-Modding/refs/heads/main/ModPermissions/AskForPermission.png[/img][/url]
+}}
+[[File:Mod permission -  On Lockdown.png|frame|center|On Lockdown - no one is allowed to modify or distribute your mod.]]
+{{CodeSnip
+| lang=html
+|code=
+[url=http://theindiestone.com/forums/index.php/topic/103789-mod-permissions/][img]https://raw.githubusercontent.com/PZ-Wiki-Modding/Archive.Project-Zomboid-Modding/refs/heads/main/ModPermissions/OnLockdown.png[/img][/url]
+}}
 
 == Commissions == <!--T:12-->
 
@@ -178,9 +203,7 @@ Below is a list of all the modding fields with a brief description of what they 
 == Modding guides == <!--T:28-->
 
 <!--T:29-->
-Each {{ll|#Modding fields}} will contain links to their respective appropriate guides, but there are also some more general guides which are too general to be linked in a specific field, which will be listed below. You can also find internal wiki guides in the category
-</translate> [[:Category:Modding guides|Modding guides category]]<translate><!--T:30-->
-.
+Each {{ll|#Modding fields}} will contain links to their respective appropriate guides, but there are also some more general guides which are too general to be linked in a specific field, which will be listed below. You can also find internal wiki guides in the category [[:Category:Modding guides|Modding guides category]].
 
 <!--T:31-->
 Unlisted external guides are listed below:
@@ -267,33 +290,26 @@ Unlisted external guides are listed below:
 === General additional modding resources === <!--T:34-->
 
 <!--T:35-->
-*</translate> <translate><!--T:36--> [https://discord.com/channels/136501320340209664/279303619277488128/864229655867031572 Photoshop Masks used for making and editing tile sprites, a link to a post on TIS Discord with the file]</translate>
-<translate>
-<!--T:37-->
-*
-</translate> <translate><!--T:38--> [https://github.com/Poltergeistzx/Project-Zomboid/blob/main/docs/TimedActions%20Flow%20Chart.pdf A flow chart for the timed actions]</translate>
-<translate>
-<!--T:39-->
-*
-</translate> <translate><!--T:40--> [https://github.com/Konijima/PZ-Community-API/tree/master/Contents/mods/CommunityAPI/media/lua/client/SpawnerAPI  SpawnerAPI: Allows for pending the spawns of vehicles, items, zombies in order to spawn things anywhere in the world. Upon loading the cell in question the item becomes spawned in]</translate>
-<translate>
-<!--T:41-->
-*
-</translate> <translate><!--T:42--> [https://discord.com/channels/136501320340209664/232196827577974784/891769429543759883 How to spawn loot on specific zombie outfit corpses: a link to a post on TIS Discord explaining how]</translate>
-<translate>
-<!--T:43-->
-*
-</translate> <translate><!--T:44--> [https://www.youtube.com/watch?v=iv7N7gmowWU WordZed tutorial on YouTube]</translate>
-<translate>
-<!--T:45-->
-*
-</translate> <translate><!--T:46--> [https://theindiestone.com/forums/index.php?/topic/28633-complete-vehicle-modding-tutorial/  Complete Vehicle Modding Tutorial on TIS forum]</translate>
-<translate>
-<!--T:47-->
-*
-</translate> <translate><!--T:48--> [https://github.com/Konijima/PZ-Community-API/blob/master/Contents/mods/CommunityAPI/media/lua/shared/CommunityAPI/IsoUtils.lua isoRangeScan: This is a utility function meant for large-scale scans of isoGridSquares around a given IsoObject. The scans are done fractally – that is to say, from a center (or centers) outward to fill a larger area.]</translate>
+* [https://discord.com/channels/136501320340209664/279303619277488128/864229655867031572 Photoshop Masks used for making and editing tile sprites, a link to a post on TIS Discord with the file]
 
-<translate>
+<!--T:37-->
+* [https://github.com/Poltergeistzx/Project-Zomboid/blob/main/docs/TimedActions%20Flow%20Chart.pdf A flow chart for the timed actions]
+
+<!--T:39-->
+* [https://github.com/Konijima/PZ-Community-API/tree/master/Contents/mods/CommunityAPI/media/lua/client/SpawnerAPI  SpawnerAPI: Allows for pending the spawns of vehicles, items, zombies in order to spawn things anywhere in the world. Upon loading the cell in question the item becomes spawned in]
+
+<!--T:41-->
+* [https://discord.com/channels/136501320340209664/232196827577974784/891769429543759883 How to spawn loot on specific zombie outfit corpses: a link to a post on TIS Discord explaining how]
+
+<!--T:43-->
+* [https://www.youtube.com/watch?v=iv7N7gmowWU WordZed tutorial on YouTube]
+
+<!--T:45-->
+* [https://theindiestone.com/forums/index.php?/topic/28633-complete-vehicle-modding-tutorial/  Complete Vehicle Modding Tutorial on TIS forum]
+
+<!--T:47-->
+* [https://github.com/Konijima/PZ-Community-API/blob/master/Contents/mods/CommunityAPI/media/lua/shared/CommunityAPI/IsoUtils.lua isoRangeScan: This is a utility function meant for large-scale scans of isoGridSquares around a given IsoObject. The scans are done fractally – that is to say, from a center (or centers) outward to fill a larger area.]
+
 == Navigation == <!--T:49-->
 </translate>
 
