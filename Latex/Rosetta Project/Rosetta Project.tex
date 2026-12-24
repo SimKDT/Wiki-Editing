@@ -23,7 +23,7 @@
 
     % torch
     \node[box, below=1.0cm of pz_rosetta_source] (torch_zomboid) {Torch Zomboid};
-    \node[box, right=2cm of torch_zomboid, yshift=1cm] (torch) {Torch};
+    \node[box, right=2cm of torch_zomboid, yshift=1cm] (brazier) {Brazier};
 
     % generator
     \node[box, below=1.0cm of pz_lua_stubdata] (pz_lua_stubgen) {PZ Lua Stubgen};
@@ -41,14 +41,14 @@
 
 
 %% CONNECTIONS
-    % torch
-    \draw[arrow] (torch.west) -- node[below, font=\ttfamily\small] {\textit{base}} (torch_zomboid.east);
+    % brazier
+    \draw[arrow] (brazier.west) -- node[below, font=\ttfamily\small] {\textit{base}} (torch_zomboid.east);
 
     % data -> generator
     \draw[arrow] (pz_lua_stubdata.south) -- node[left, font=\ttfamily\small] {\textit{data}} (pz_lua_stubgen.north);
     \draw[arrow] (pz_rosetta_source.south) -- node[right, font=\ttfamily\small] {\textit{data}} (torch_zomboid.north);
 
-    \draw[arrow] (torch.west) -- node[above, font=\ttfamily\small] {\textit{generates}} (pz_rosetta_source.east);
+    \draw[arrow] (brazier.west) -- node[above, font=\ttfamily\small] {\textit{generates}} (pz_rosetta_source.east);
 
     % rosetta docs -> data
     \draw[arrow] (rosetta_doc.south) -- node[left, font=\ttfamily\small] {\textit{format}} (pz_lua_stubdata.north);
