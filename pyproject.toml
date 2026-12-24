@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib",
     "rich",
     "pyyaml",
+    "pdf2image",
 ]
 
 [project.scripts]
